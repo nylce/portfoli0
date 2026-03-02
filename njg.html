@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NJG Portfolio</title>
+  <link rel="shortcut icon" href="logo1.png" />
+  
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (() => {
+      const ls = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (ls === 'dark' || (!ls && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#000000ff',
+            surface: '#0d0d14',
+            primary: '#ec4899'
+          },
+          fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },
+          boxShadow: { soft: '0 4px 20px rgba(0,0,0,0.08)' }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    html{scroll-behavior:smooth}
+    .fade-in{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in.show{opacity:1;transform:translateY(0)}
+    .animate-text span{display:inline-block;animation:fadeColors 3s infinite alternate;}
+    @keyframes fadeColors{
+      0%{color:#ec4899}
+      50%{color:#6366f1}
+      100%{color:#10b981}
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 dark:bg-surface dark:text-gray-200 font-sans">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-6xl rounded-2xl bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-lg transition-all duration-300">
+  <div class="px-6 h-16 flex items-center justify-between">
+    
+<a href="#home" class="flex items-center gap-4 group">
+  <!-- Logo -->
+  <img src="logonew.png" 
+       alt="NJG" 
+       class="w-16 h-16 rounded-xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300" />
+  
+  <!-- Title -->
+  <span class="font-extrabold text-1xl bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-pink-500 transition-all duration-300">
+    NJG.
+  </span>
+</a>
+
+
+
+
+    <!-- Menu -->
+    <div class="hidden md:flex items-center gap-8 text-[15px]">
+      <a href="#home" class="relative font-semibold text-gray-800 dark:text-gray-100 group">
+        Home
+        <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 group-hover:w-full transition-all"></span>
+      </a>
+      <a href="#portfolio" class="relative font-semibold text-gray-800 dark:text-gray-100 group">
+        Portfolio
+        <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 group-hover:w-full transition-all"></span>
+      </a>
+      <a href="#contact" class="relative font-semibold text-gray-800 dark:text-gray-100 group">
+        Contact
+        <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 group-hover:w-full transition-all"></span>
+      </a>
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="ml-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:scale-110 transition shadow-md">
+        <i id="icon-sun" class="fa-solid fa-sun text-[15px] hidden"></i>
+        <i id="icon-moon" class="fa-solid fa-moon text-[15px]"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- NAVBAR SCROLL EFFECT -->
+<script>
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("bg-white", "dark:bg-black", "shadow-2xl");
+      navbar.classList.remove("bg-white/80", "dark:bg-black/80");
+    } else {
+      navbar.classList.add("bg-white/80", "dark:bg-black/80");
+      navbar.classList.remove("bg-white", "dark:bg-black", "shadow-2xl");
+    }
+  });
+</script>
+<!-- HOME -->
+<section id="home" class="relative pt-24 pb-12 bg-gradient-to-r from-white to-gray-100 dark:from-black dark:to-black overflow-hidden">
+  
+  <!-- Floating circles -->
+  <div class="circle pink"></div>
+  <div class="circle purple delay-1"></div>
+  <div class="circle blue delay-2"></div>
+  <div class="circle pink delay-3"></div>
+  <div class="circle purple delay-4"></div>
+  <div class="circle blue delay-5"></div>
+</br>
+
+  <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-8 relative z-10">
+    <!-- Logo with hover swap -->
+    <div class="relative w-28 h-28 md:w-32 md:h-32">
+      <img src="mypic.jpg" alt="NJG" 
+          
+    
+    </div>
+    </div>
+
+    <!-- Text content -->
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        Hi, I'm <span class="text-pink-600">Nylce Joy Grejarte</span>
+      </h1>
+      <p class="text-lg md:text-xl font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <span class="text-pink-500 animate-pulse">I create.</span>
+        <span class="text-purple-500 animate-pulse"> I code.</span>
+        <span class="text-blue-500 animate-pulse"> I design.</span>
+      </p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+        Graphic Designer · Web Developer
+        
+      </p>
+
+    </div>
+  </div>
+</section>
+<br>
+<br>
+<br>
+
+<!-- Floating animation CSS (same as before) -->
+<style>
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+  }
+  .pink { background: #ec4899; }
+  .purple { background: #8b5cf6; }
+  .blue { background: #3b82f6; }
+
+  .circle:nth-child(1){width:80px;height:80px;top:15%;left:5%;}
+  .circle:nth-child(2){width:120px;height:120px;top:30%;left:85%;}
+  .circle:nth-child(3){width:100px;height:100px;top:70%;left:15%;}
+  .circle:nth-child(4){width:90px;height:90px;top:75%;left:65%;}
+  .circle:nth-child(5){width:130px;height:130px;top:10%;left:50%;}
+  .circle:nth-child(6){width:110px;height:110px;top:55%;left:90%;}
+
+  @keyframes float {
+    0%,100%{transform:translateY(0) translateX(0);}
+    50%{transform:translateY(-30px) translateX(20px);}
+  }
+  .delay-1{animation-delay:1s;}
+  .delay-2{animation-delay:2s;}
+  .delay-3{animation-delay:3s;}
+  .delay-4{animation-delay:4s;}
+  .delay-5{animation-delay:5s;}
+</style>
+<!-- PORTFOLIO -->
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-14 px-4 md:px-8 lg:px-16">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Section Title -->
+    <h2 class="text-2xl md:text-3xl font-extrabold text-center mb-3 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-purple-500">
+      Portfolio
+    </h2>
+    
+    <!-- Subtitle / Description -->
+    <p class="text-center text-gray-700 dark:text-gray-300 italic text-lg md:text-xl mb-8">
+   
+I create design ideas using Canva.
+    </p>
+
+    <!-- Category / Section -->
+    <h3 class="text-2xl md:text-3xl font-semibold text-center mb-6">Poster Design Contest</h3>
+
+    <!-- Projects Grid -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
+
+      <!-- Project 1 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="cp1.png" 
+               alt="Project 1" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition p-4 text-center">
+          <h4 class="text-white font-semibold text-lg mb-1">My first overseas company poster and it won!</h4>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="cp2.png" 
+               alt="Project 2" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition p-4 text-center">
+          <h4 class="text-white font-semibold text-lg mb-1">Poster I designed for TESDA’s 30th anniversary.</h4>
+        </div>
+      </article>
+      </div>
+<!-- Category / Section -->
+ <br>
+    <h3 class="text-2xl md:text-3xl font-semibold text-center mb-6">T-Shirt Design</h3>
+        <!-- Projects Grid -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <!-- Project 3 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="t1.png" 
+               alt="Project 3" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+  
+      </article>
+
+      <!-- Project 4 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="t2.png" 
+               alt="Project 4" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+  
+        </article>
+      </div>
+      <br>
+<h3 class="text-2xl md:text-3xl font-semibold text-center mb-6">Logo</h3>
+        <!-- Projects Grid -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <!-- Project 3 -->
+      <!-- Project 5 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="l1.png" 
+               alt="Project 5" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+     
+      </article>
+
+      <!-- Project 6 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="l2.png" 
+               alt="Project 6" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+     
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<h3 class="text-2xl md:text-3xl font-semibold text-center mb-6">Posters</h3>
+        <!-- Projects Grid -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <!-- Project 3 -->
+      <!-- Project 5 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="p1.png" 
+               alt="Project 5" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition p-4 text-center">
+          <h4 class="text-white font-semibold text-lg mb-1">Project 5</h4>
+          <p class="text-gray-200 text-sm">Graphic Design</p>
+        </div>
+      </article>
+      
+      <!-- Project 6 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="p2.png" 
+               alt="Project 6" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <!-- Project 3 -->
+      <!-- Project 5 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="p3.png" 
+               alt="Project 5" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition p-4 text-center">
+          <h4 class="text-white font-semibold text-lg mb-1">Project 5</h4>
+          <p class="text-gray-200 text-sm">Graphic Design</p>
+        </div>
+      </article>
+      
+      <!-- Project 6 -->
+      <article class="group relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 bg-white dark:bg-brand shadow-soft hover:shadow-lg transition m-1">
+        <div class="w-full flex justify-center overflow-hidden rounded-lg p-2">
+          <img src="p4.png" 
+               alt="Project 6" 
+               class="object-contain max-h-48 transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition p-4 text-center">
+          <h4 class="text-white font-semibold text-lg mb-1">Project 6</h4>
+          <p class="text-gray-200 text-sm">Graphic Design</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+        
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-14 bg-gray-50 dark:bg-brand/60 border-t border-gray-200 dark:border-gray-700">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-2">Contact</h2>
+        <p class="text-primary italic mb-6">I create. I code. I design. With you.</p>
+        <p class="mb-3"><i class="fa-solid fa-envelope text-primary mr-2"></i> iamnhelz0624@gmail.com</p>
+        <p class="mb-4"><i class="fa-solid fa-phone text-primary mr-2"></i> 09278353662</p>
+        <div class="flex gap-4 text-xl">
+          <a href="https://www.facebook.com/nylcejoy" class="hover:text-primary"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/iamnhelzz/" class="hover:text-primary"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://twitter.com/nylcebeom" class="hover:text-primary"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/nylce-joy-grejarte-a67239b2/" class="hover:text-primary"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div>
+        <form id="contact-form" class="space-y-3 text-center">
+          <input type="text" name="Name" placeholder="Name" required class="w-full px-4 py-3 rounded-lg bg-white dark:bg-brand border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+          <input type="email" name="Email" placeholder="Email" required class="w-full px-4 py-3 rounded-lg bg-white dark:bg-brand border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50" />
+          <textarea name="Message" rows="4" placeholder="Message" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-brand border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50"></textarea>
+          <button type="submit" class="px-6 py-2.5 rounded-lg bg-primary text-white font-medium hover:opacity-90">Send</button>
+          <p id="msg" class="text-sm mt-2 hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+    <p>&copy; 2024 Nylce Joy M. Grejarte. Designed with care.</p>
+  </footer>
+
+  <script>
+    // Theme toggle
+    function setIcons(){
+      const isDark=document.documentElement.classList.contains('dark');
+      document.getElementById('icon-sun').classList.toggle('hidden',!isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden',isDark);
+    }
+    function toggleTheme(){
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');
+      setIcons();
+    }
+    document.getElementById('theme-toggle').addEventListener('click',toggleTheme);
+    document.getElementById('theme-toggle-m').addEventListener('click',toggleTheme);
+    setIcons();
+
+    // Mobile menu
+    document.getElementById('menu-btn').addEventListener('click',()=> 
+      document.getElementById('mobile-menu').classList.toggle('hidden')
+    );
+
+    // Fade-in scroll
+    const faders=document.querySelectorAll('.fade-in');
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});
+    },{threshold:0.15});
+    faders.forEach(el=>io.observe(el));
+
+    // Contact form simulation
+    document.getElementById('contact-form').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const msg=document.getElementById('msg');
+      msg.textContent='Message sent! (Demo only)';
+      msg.classList.remove('hidden');
+      msg.classList.add('text-green-600');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
